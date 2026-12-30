@@ -1,0 +1,66 @@
+---
+layout: default
+---
+
+{% assign current_lang = page.lang | default: "de" %}
+{% assign docs_pages = site.pages | where: "layout", "docs" | where: "lang", current_lang | sort: "order" %}
+
+<div class="docs-wrapper">
+  <button type="button" id="docs-drawer-toggle" class="docs-toggle">☰ Kapitel</button>
+
+  <aside id="docs-sidebar" class="docs-sidebar">
+    <div class="docs-sidebar-head">
+      <strong>Dokumentation ({{ current_lang | upcase }})</strong>
+      <button type="button" id="docs-drawer-close" aria-label="Schließen">✕</button>
+    </div>
+
+    <ul class="docs-nav-list">
+      {% for doc in docs_pages %}
+        <li class="{% if doc.url == page.url %}active{% endif %}">
+          <a href="{{ doc.url | relative_url }}">{{ doc.title }}</a>
+          {% if doc.url == page.url %}
+            <ul id="docs-toc" class="docs-toc"></ul>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </aside>
+
+  <main class="docs-content container">
+    {% include docs-pager.html pages=docs_pages %}
+
+    <article class="article">
+      <h1>{{ page.title }}</h1>
+      <div id="docs-body">
+        {{ content }}
+      </div>
+    </article>
+
+    {% include docs-pager.html pages=docs_pages %}
+  </main>
+</div>
+
+<script>
+(function () {
+  const sidebar = document.getElementById('docs-sidebar');
+  const openBtn = document.getElementById('docs-drawer-toggle');
+  const closeBtn = document.getElementById('docs-drawer-close');
+  if (openBtn) openBtn.onclick = () => sidebar.classList.toggle('open');
+  if (closeBtn) closeBtn.onclick = () => sidebar.classList.remove('open');
+
+  const toc = document.getElementById('docs-toc');
+  const body = document.getElementById('docs-body');
+  if (toc && body) {
+    body.querySelectorAll('h2, h3').forEach((h, i) => {
+      if (!h.id) h.id = 'kapitel-' + i;
+      const li = document.createElement('li');
+      li.className = h.tagName === 'H3' ? 'toc-sub' : 'toc-main';
+      const a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = h.textContent;
+      li.appendChild(a);
+      toc.appendChild(li);
+    });
+  }
+})();
+</script>
