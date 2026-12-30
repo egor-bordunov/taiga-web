@@ -5,7 +5,7 @@ lang: de-DE
 url: "https://egor-bordunov.github.io"
 baseurl: "/taiga-web"
 
-logo: "/assets/logo.svg"
+logo: "/assets/logo.png"
 
 remote_theme: daviddarnes/alembic@main
 
