@@ -1,12 +1,11 @@
 ---
 layout: page
+title: About Taiga
 feature_text: |
   # Taiga
   Kurze Beschreibung deiner Sprache / deines Projekts
 feature_image: "/taiga-web/assets/taiger-banner.jpg"
 ---
-
-## About Taiga
 
 Hier steht deine Beschreibung von Taiga (auf Deutsch für die Hauptseite).
 
