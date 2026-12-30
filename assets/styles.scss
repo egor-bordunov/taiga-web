@@ -99,7 +99,7 @@ body.taiga-site {
 .ta-hero h1 { color: white; font-size: clamp(3rem, 6vw, 6rem); letter-spacing: -.065em; margin: .15em 0 .08em; }
 .ta-hero p { color: #d6e1eb; font-size: clamp(1rem, 1.5vw, 1.2rem); max-width: 35ch; margin-bottom: 1.5rem; }
 .ta-hero-art {
-  background: #263b4d url('./taiger-banner.jpg') 27% center / cover no-repeat;
+  background: #263b4d;
   min-height: 250px;
 }
 .ta-hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -222,19 +222,14 @@ body.taiga-site {
   .docs-sidebar { min-height: calc(100vh - 145px); }
   .docs-content { width: 100%; }
 }
-/* Show the complete artwork at every viewport size. */
+/* Fill the artwork panel, keeping the rider and spear at the left. */
 .ta-hero-art {
   position: relative; overflow: hidden; min-width: 0;
-  background: #23384a; display: grid; place-items: center;
-}
-.ta-hero-art::before {
-  content: ""; position: absolute; inset: -20px;
-  background: url('./taiger-banner.jpg') center / cover no-repeat;
-  filter: blur(20px) brightness(.65);
+  background: #23384a;
 }
 .ta-hero-art img {
   position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: contain; object-position: center; display: block;
+  object-fit: cover; object-position: left center; display: block;
 }
 .ta-auth-overlay[hidden], .ta-logout[hidden] { display: none !important; }
 .ta-auth-overlay {
