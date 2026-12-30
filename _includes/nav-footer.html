@@ -1,0 +1,9 @@
+{% assign lang = page.lang | default: 'de' %}
+{% assign labels = site.data.taiga[lang] %}
+{% assign prefix = '' %}{% unless lang == 'de' %}{% assign prefix = lang | append: '/' %}{% endunless %}
+<nav aria-label="Footer"><ul class="list list--nav">
+{% assign keys = 'home,docs,updates,tutorials' | split: ',' %}
+{% assign paths = ',dokumentation/,updates/,tutorials/' | split: ',' %}
+{% for key in keys %}{% assign path = '/' | append: prefix | append: paths[forloop.index0] %}
+<li><a href="{{ path | relative_url }}">{{ labels[key] }}</a></li>{% endfor %}
+</ul></nav>

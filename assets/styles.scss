@@ -174,3 +174,28 @@
     transform: translateX(0);
   }
 }
+
+/* Taiga navigation, content and publisher */
+.lang-menu[hidden] { display: none !important; }
+.lang-menu:not([hidden]) { display: block; }
+.lang-dropdown:hover .lang-menu[hidden], .lang-dropdown:focus-within .lang-menu[hidden] { display: none; }
+.taiga-hero .container { box-sizing: border-box; }
+.taiga-home, .taiga-section { padding-top: 2rem; padding-bottom: 2rem; }
+.taiga-actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+.taiga-button { display: inline-block; padding: .6rem 1rem; border-radius: 6px; background: #0366d6; color: white !important; text-decoration: none; }
+.taiga-green { background: #2ea44f; }
+.taiga-list li { margin-bottom: .6rem; }
+.taiga-section input[type=search] { width: 100%; padding: .65rem; }
+.docs-content { min-width: 0; flex: 1; }
+.docs-sidebar { box-sizing: border-box; }
+.ta-publisher-launch { display: block; margin: 1rem auto; border: 1px solid #cbd5e1; border-radius: 6px; padding: .35rem .7rem; background: transparent; color: inherit; cursor: pointer; }
+#taiga-admin-modal input, #taiga-admin-modal textarea, #taiga-admin-modal select { box-sizing: border-box; }
+@media (max-width: 650px) {
+  #taiga-admin-modal { padding: .5rem !important; }
+  #taiga-admin-modal .ta-fields { grid-template-columns: 1fr !important; }
+  .feature .container { padding: 1rem; text-align: center !important; }
+}
+.ta-languages { margin: 0 0 1rem; border: 1px solid #cbd5e1; padding: .6rem; }
+.ta-languages label { margin-right: .75rem; }
+.ta-tab[hidden] { display: none !important; }
+.docs-sidebar .ta-publisher-launch { width: 100%; }

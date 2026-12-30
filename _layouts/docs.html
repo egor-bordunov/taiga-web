@@ -3,8 +3,9 @@ layout: default
 ---
 
 {% assign current_lang = page.lang | default: "de" %}
-{% assign docs_pages = site.pages | where: "layout", "docs" | where: "lang", current_lang | sort: "order" %}
+{% assign docs_pages = site.pages | where: "kind", "chapter" | where: "lang", current_lang | sort: "order" %}
 
+{% include site-header.html %}
 <div class="docs-wrapper">
   <button type="button" id="docs-drawer-toggle" class="docs-toggle">☰ Kapitel</button>
 
@@ -15,6 +16,8 @@ layout: default
     </div>
 
     <ul class="docs-nav-list">
+      {% assign docs_index = site.pages | where: 'section', 'docs' | where: 'kind', 'index' | where: 'lang', current_lang | first %}
+      <li{% if page.url == docs_index.url %} class="active"{% endif %}><a href="{{ docs_index.url | relative_url }}">{{ docs_index.title | escape }}</a></li>
       {% for doc in docs_pages %}
         <li class="{% if doc.url == page.url %}active{% endif %}">
           <a href="{{ doc.url | relative_url }}">{{ doc.title }}</a>
@@ -24,19 +27,20 @@ layout: default
         </li>
       {% endfor %}
     </ul>
+    <button type="button" class="ta-publisher-launch" data-create="docs">+ Kapitel erstellen</button>
   </aside>
 
   <main class="docs-content container">
-    {% include docs-pager.html pages=docs_pages %}
+    {% unless page.kind == "index" %}{% include docs-pager.html pages=docs_pages %}{% endunless %}
 
     <article class="article">
-      <h1>{{ page.title }}</h1>
+      <h1>{{ page.title | escape }}</h1>
       <div id="docs-body">
         {{ content }}
       </div>
     </article>
 
-    {% include docs-pager.html pages=docs_pages %}
+    {% unless page.kind == "index" %}{% include docs-pager.html pages=docs_pages %}{% endunless %}
   </main>
 </div>
 
@@ -46,6 +50,7 @@ layout: default
   const openBtn = document.getElementById('docs-drawer-toggle');
   const closeBtn = document.getElementById('docs-drawer-close');
   if (openBtn) openBtn.onclick = () => sidebar.classList.toggle('open');
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') sidebar.classList.remove('open'); });
   if (closeBtn) closeBtn.onclick = () => sidebar.classList.remove('open');
 
   const toc = document.getElementById('docs-toc');
@@ -64,3 +69,5 @@ layout: default
   }
 })();
 </script>
+
+{% include site-footer.html %}

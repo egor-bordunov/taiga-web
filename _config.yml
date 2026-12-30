@@ -1,38 +1,19 @@
 title: Taiga
 description: Dokumentation, Updates und Tutorials zu Taiga
 lang: de-DE
-
 url: "https://egor-bordunov.github.io"
 baseurl: "/taiga-web"
-
 logo: "/assets/logo.png"
-
+repository: "egor-bordunov/taiga-web"
 remote_theme: daviddarnes/alembic@main
-
+service_worker: false
 plugins:
   - jekyll-remote-theme
   - jekyll-seo-tag
   - jekyll-feed
   - jekyll-sitemap
-
-navigation_header:
-  - title: Home
-    url: /
-  - title: Dokumentation
-    url: /dokumentation/
-  - title: Updates
-    url: /updates/
-  - title: Tutorials
-    url: /tutorials/
-  - title: Search
-    url: /search/
-
-navigation_footer:
-  - title: Home
-    url: /
-  - title: Dokumentation
-    url: /dokumentation/
-  - title: Updates
-    url: /updates/
-  - title: Tutorials
-    url: /tutorials/
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - README.md

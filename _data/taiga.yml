@@ -1,0 +1,21 @@
+de:
+  home: Home
+  docs: Dokumentation
+  updates: Updates
+  tutorials: Tutorials
+  search: Suche
+  languages: Sprachen
+en:
+  home: Home
+  docs: Documentation
+  updates: Updates
+  tutorials: Tutorials
+  search: Search
+  languages: Languages
+ru:
+  home: Главная
+  docs: Документация
+  updates: Обновления
+  tutorials: Учебники
+  search: Поиск
+  languages: Языки

@@ -1,11 +1,11 @@
 ---
-layout: page
-title: Dokumentation
-permalink: /dokumentation/
+layout: "docs"
+title: "Dokumentation"
+permalink: "/dokumentation/"
+section: "docs"
+kind: "index"
+translation_key: "docs"
+lang: "de"
 ---
 
-Hier kommt die Dokumentation hin.
-
-## Download
-
-Hier kommen deine Downloads hin.
+Dokumentation zu Taiga mit Kapiteln, Downloads und weiterführenden Informationen.
