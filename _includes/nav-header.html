@@ -1,0 +1,20 @@
+<nav class="nav  nav--header">
+  <ul class="list  list--nav">
+    {% for item in site.navigation_header %}
+      <li class="item  item--nav{% if item.url == page.url %}  item--current{% endif %}">
+        <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+      </li>
+    {% endfor %}
+
+    <li class="item  item--nav  lang-dropdown">
+      <button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false">
+        Sprachen ▾
+      </button>
+      <ul class="lang-menu">
+        <li><a href="{{ '/' | relative_url }}">Deutsch (DE)</a></li>
+        <li><a href="{{ '/en/' | relative_url }}">English (EN)</a></li>
+        <li><a href="{{ '/ru/' | relative_url }}">Русский (RU)</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
