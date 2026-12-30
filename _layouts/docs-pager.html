@@ -1,0 +1,28 @@
+{% assign pages = include.pages %}
+{% assign prev_doc = nil %}
+{% assign next_doc = nil %}
+{% assign found = false %}
+
+{% for item in pages %}
+  {% if found and next_doc == nil %}
+    {% assign next_doc = item %}
+  {% endif %}
+  {% if item.url == page.url %}
+    {% assign found = true %}
+  {% elsif found == false %}
+    {% assign prev_doc = item %}
+  {% endif %}
+{% endfor %}
+
+<nav class="docs-pager" aria-label="Kapitelnavigation">
+  <div>
+    {% if prev_doc %}
+      <a class="pager-btn" href="{{ prev_doc.url | relative_url }}">← {{ prev_doc.title }}</a>
+    {% endif %}
+  </div>
+  <div>
+    {% if next_doc %}
+      <a class="pager-btn" href="{{ next_doc.url | relative_url }}">{{ next_doc.title }} →</a>
+    {% endif %}
+  </div>
+</nav>
