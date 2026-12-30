@@ -29,3 +29,8 @@ Wähle mindestens eine Sprache und trage Titel und Markdown-Inhalt ein. Die URL 
 
 
 Die Suche wird beim Build aus den Seiten erzeugt und filtert nach Sprache. Der Download verlinkt derzeit den Quellcode dieser Website. Eigene Taiga-Releases können im jeweiligen Download-Kapitel verlinkt werden.
+
+
+## Sprachwechsel
+
+Der Sprachschalter öffnet die entsprechende Sprachversion. Für übersetzte Beiträge denselben `translation_key` verwenden. Ist ein Beitrag in der gewählten Sprache noch nicht vorhanden, führt der Schalter zur entsprechenden Bereichsübersicht. Übersetzungen werden im Editor eingegeben.

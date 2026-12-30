@@ -2,6 +2,16 @@
   const byId = id => document.getElementById(id);
   const modal = byId('taiga-admin-modal');
   if (!modal) return;
+  const translations = {
+    en: {editor:'Create a post', type:'Type', update:'Update / Changelog', docs:'Documentation', tutorial:'Tutorial', slug:'URL name (optional)', order:'Chapter number (docs only)', token:'GitHub token (this session only)', languages:'Post languages', publish:'Publish', close:'Close', slugHint:'Generated from the title', invalid:'Choose at least one language and enter a token, chapter number, title and content for each selected language.', publishing:'Publishing…', published:'Published. GitHub Pages will rebuild.', error:'Error: '},
+    ru: {editor:'Создать публикацию', type:'Тип', update:'Обновление / Changelog', docs:'Документация', tutorial:'Учебник', slug:'Имя в URL (необязательно)', order:'Номер главы (для документации)', token:'Токен GitHub (только на время сеанса)', languages:'Языки публикации', publish:'Опубликовать', close:'Закрыть', slugHint:'Создаётся из заголовка', invalid:'Выберите язык и заполните токен, номер, заголовок и текст для каждого выбранного языка.', publishing:'Публикация…', published:'Опубликовано. GitHub Pages обновится.', error:'Ошибка: '}
+  };
+  const words = translations[document.documentElement?.lang] || {};
+  document.querySelectorAll('[data-i18n]').forEach(node => {
+    if (words[node.dataset.i18n]) node.textContent = words[node.dataset.i18n];
+  });
+  if (words.close) byId('ta-close').setAttribute('aria-label', words.close);
+  if (words.slugHint) byId('ta-slug').placeholder = words.slugHint;
   try { localStorage.removeItem('taiga_gh_token'); } catch (_) {}
   const status = byId('ta-status');
   const open = byId('ta-open');
@@ -55,7 +65,7 @@
     const order = Number(byId('ta-order').value);
     const langs = selectedLanguages();
     if (!langs.length || !token || !slug || !Number.isInteger(order) || langs.some(l => !byId('ta-title-' + l).value.trim() || !byId('ta-body-' + l).value.trim())) {
-      status.textContent = 'Bitte mindestens eine Sprache, Token, Slug, Kapitelnummer sowie Titel und Inhalt für die gewählten Sprachen ausfüllen.'; return;
+      status.textContent = words.invalid || 'Bitte mindestens eine Sprache, Token, Kapitelnummer sowie Titel und Inhalt für die gewählten Sprachen ausfüllen.'; return;
     }
     const headers = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' };
     async function request(path, method = 'GET', body) {
@@ -64,7 +74,7 @@
       return r.json();
     }
     button.disabled = true;
-    status.textContent = 'Veröffentliche…';
+    status.textContent = words.publishing || 'Veröffentliche…';
     try {
       const repo = await request('');
       const branch = repo.default_branch;
@@ -91,8 +101,8 @@
       const newCommit = await request('/git/commits', 'POST', { message: 'Add ' + type + ': ' + slug, tree: newTree.sha, parents: [ref.object.sha] });
       await request('/git/refs/heads/' + encodeURIComponent(branch), 'PATCH', { sha: newCommit.sha, force: false });
       byId('ta-token').value = '';
-      status.textContent = 'Veröffentlicht. GitHub Pages wird neu gebaut.';
-    } catch (e) { status.textContent = 'Fehler: ' + e.message; }
+      status.textContent = words.published || 'Veröffentlicht. GitHub Pages wird neu gebaut.';
+    } catch (e) { status.textContent = (words.error || 'Fehler: ') + e.message; }
     finally { button.disabled = false; }
   };
 })();

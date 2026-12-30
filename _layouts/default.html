@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="{{ page.lang | default: 'de' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111c29">
+  {% seo %}
+  <link rel="stylesheet" href="{{ '/assets/styles.css' | relative_url }}">
+</head>
+<body class="taiga-site">
+  {{ content }}
+  {% include site-before-end.html %}
+</body>
+</html>

@@ -1,0 +1,30 @@
+{% assign lang = page.lang | default: 'de' %}
+{% assign labels = site.data.taiga[lang] %}
+{% assign prefix = '' %}{% unless lang == 'de' %}{% assign prefix = lang | append: '/' %}{% endunless %}
+<header class="ta-header">
+  <div class="ta-header-inner">
+    <a class="ta-brand" href="{{ '/' | append: prefix | relative_url }}">
+      <img src="{{ '/assets/logo.png' | relative_url }}" alt="" width="42" height="42">
+      <span>Taiga <small>Hub</small></span>
+    </a>
+    {% include nav-header.html %}
+    <div class="ta-header-tools">
+      <details class="ta-language">
+        <summary aria-label="{{ labels.languages }}">{% include icon.html name='globe' %}<span>{{ lang | upcase }}</span>{% include icon.html name='chevron' %}</summary>
+        <div class="ta-language-panel">
+          {% assign codes = 'de,en,ru' | split: ',' %}
+          {% assign names = 'Deutsch,English,Русский' | split: ',' %}
+          {% for code in codes %}
+            {% assign translated = site.pages | where: 'translation_key', page.translation_key | where: 'lang', code | first %}
+            {% assign fallback = '/' %}{% unless code == 'de' %}{% assign fallback = '/' | append: code | append: '/' %}{% endunless %}
+            {% if translated == nil and page.section %}
+              {% assign translated = site.pages | where: 'section', page.section | where: 'kind', 'index' | where: 'lang', code | first %}
+            {% endif %}
+            <a href="{{ translated.url | default: fallback | relative_url }}" lang="{{ code }}" hreflang="{{ code }}"{% if code == lang %} aria-current="true"{% endif %}>{{ names[forloop.index0] }}{% if code == lang %}<span aria-hidden="true">✓</span>{% endif %}</a>
+          {% endfor %}
+        </div>
+      </details>
+      <button type="button" class="ta-create" id="ta-open">{% include icon.html name='plus' %}<span>{{ labels.create }}</span></button>
+    </div>
+  </div>
+</header>

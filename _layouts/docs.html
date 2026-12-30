@@ -3,16 +3,17 @@ layout: default
 ---
 
 {% assign current_lang = page.lang | default: "de" %}
+{% assign labels = site.data.taiga[current_lang] %}
 {% assign docs_pages = site.pages | where: "kind", "chapter" | where: "lang", current_lang | sort: "order" %}
 
 {% include site-header.html %}
 <div class="docs-wrapper">
-  <button type="button" id="docs-drawer-toggle" class="docs-toggle">☰ Kapitel</button>
+  <button type="button" id="docs-drawer-toggle" class="docs-toggle">☰ {{ labels.chapters }}</button>
 
   <aside id="docs-sidebar" class="docs-sidebar">
     <div class="docs-sidebar-head">
-      <strong>Dokumentation ({{ current_lang | upcase }})</strong>
-      <button type="button" id="docs-drawer-close" aria-label="Schließen">✕</button>
+      <strong>{{ labels.docs }}</strong>
+      <button type="button" id="docs-drawer-close" aria-label="{{ labels.close }}">✕</button>
     </div>
 
     <ul class="docs-nav-list">
@@ -27,10 +28,10 @@ layout: default
         </li>
       {% endfor %}
     </ul>
-    <button type="button" class="ta-publisher-launch" data-create="docs">+ Kapitel erstellen</button>
+    <button type="button" class="ta-publisher-launch" data-create="docs">+ {{ labels.create_chapter }}</button>
   </aside>
 
-  <main class="docs-content container">
+  <main class="docs-content">
     {% unless page.kind == "index" %}{% include docs-pager.html pages=docs_pages %}{% endunless %}
 
     <article class="article">
@@ -38,6 +39,14 @@ layout: default
       <div id="docs-body">
         {{ content }}
       </div>
+      {% if page.kind == 'index' %}
+        <section class="ta-chapter-index">
+          <h2>{{ labels.chapter_index }}</h2>
+          <ul class="ta-list">{% for chapter in docs_pages %}
+            <li><a href="{{ chapter.url | relative_url }}">{% include icon.html name='book' %} {{ chapter.title | escape }} {% include icon.html name='arrow' %}</a></li>
+          {% endfor %}</ul>
+        </section>
+      {% endif %}
     </article>
 
     {% unless page.kind == "index" %}{% include docs-pager.html pages=docs_pages %}{% endunless %}

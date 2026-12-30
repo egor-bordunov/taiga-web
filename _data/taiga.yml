@@ -1,4 +1,11 @@
 de:
+  chapters: Kapitel
+  create_chapter: Kapitel erstellen
+  close: Schließen
+  create_update: Update erstellen
+  create_tutorial: Tutorial erstellen
+  chapter_index: Kapitelübersicht
+  create: Erstellen
   home: Home
   docs: Dokumentation
   updates: Updates
@@ -6,6 +13,13 @@ de:
   search: Suche
   languages: Sprachen
 en:
+  chapters: Chapters
+  create_chapter: Create chapter
+  close: Close
+  create_update: Create update
+  create_tutorial: Create tutorial
+  chapter_index: Chapter index
+  create: Create
   home: Home
   docs: Documentation
   updates: Updates
@@ -13,6 +27,13 @@ en:
   search: Search
   languages: Languages
 ru:
+  chapters: Главы
+  create_chapter: Создать главу
+  close: Закрыть
+  create_update: Создать обновление
+  create_tutorial: Создать учебник
+  chapter_index: Список глав
+  create: Создать
   home: Главная
   docs: Документация
   updates: Обновления

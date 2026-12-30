@@ -1,201 +1,224 @@
 ---
 ---
-
 @import "alembic";
 
-.lang-dropdown {
-  position: relative;
-  display: inline-block;
+/* Taiga interface */
+:root {
+  --ink: #172436;
+  --muted: #526478;
+  --line: #dce4ec;
+  --surface: #fff;
+  --canvas: #f3f6f9;
+  --accent: #087c72;
+  --accent-dark: #05635a;
+  --accent-soft: #e1f3ef;
+  --radius: 16px;
+  --shadow: 0 8px 26px rgba(27, 46, 67, .07);
 }
-.lang-btn {
-  background: none;
-  border: 1px solid #d0d7de;
-  border-radius: 6px;
-  padding: 0.25rem 0.65rem;
-  font: inherit;
-  color: #05bf85;
-  cursor: pointer;
+.taiga-site, .taiga-site * { box-sizing: border-box; }
+body.taiga-site {
+  margin: 0; padding: 0; min-height: 100vh;
+  background: var(--canvas); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Arial, sans-serif;
+  font-size: 16px; line-height: 1.6;
+  display: flex; flex-direction: column;
+  -webkit-font-smoothing: antialiased;
 }
-.lang-menu {
-  display: none;
-  position: absolute;
-  right: 0;
-  top: 100%;
-  min-width: 150px;
-  background: #ffffff;
-  border: 1px solid #d0d7de;
-  border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-  list-style: none;
-  padding: 0.35rem 0;
-  margin: 0.35rem 0 0;
-  z-index: 999;
+.taiga-site h1, .taiga-site h2, .taiga-site h3, .taiga-site h4 {
+  font-family: inherit; color: var(--ink); font-weight: 720; line-height: 1.2;
+  letter-spacing: -.035em; margin: 0 0 .65em;
 }
-.lang-dropdown:hover .lang-menu,
-.lang-dropdown:focus-within .lang-menu {
-  display: block;
+.taiga-site h1 { font-size: clamp(2rem, 4vw, 3.25rem); }
+.taiga-site h2 { font-size: clamp(1.5rem, 2.7vw, 2.1rem); }
+.taiga-site h3 { font-size: 1.25rem; }
+.taiga-site p { margin: 0 0 1rem; line-height: 1.7; }
+.taiga-site a { color: var(--accent-dark); text-decoration: none; }
+.taiga-site a:hover { color: var(--accent); }
+.taiga-site button, .taiga-site input, .taiga-site textarea, .taiga-site select { font: inherit; }
+.taiga-site button { cursor: pointer; }
+.taiga-site :focus-visible { outline: 3px solid #20a598; outline-offset: 3px; }
+.ta-icon { width: 20px; height: 20px; flex: none; vertical-align: middle; }
+.ta-header {
+  position: relative; z-index: 20; background: var(--surface);
+  border-bottom: 1px solid var(--line); box-shadow: 0 2px 10px rgba(27,46,67,.03);
 }
-.lang-menu li a {
-  display: block;
-  padding: 0.45rem 0.9rem;
-  white-space: nowrap;
+.ta-header-inner {
+  max-width: 1440px; margin: auto; padding: 0 clamp(16px, 4vw, 64px);
+  min-height: 76px; display: flex; align-items: center; gap: clamp(16px, 3vw, 48px);
 }
-.lang-menu li a:hover {
-  background: #f6f8fa;
+.taiga-site .ta-brand {
+  display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+  font-size: 1.45rem; font-weight: 780; letter-spacing: -.06em; color: var(--ink);
 }
-
-.feature {
-  width: 100%;
-  aspect-ratio: 1493 / 640;
-  max-height: 640px;
-  background-size: cover !important;
-  background-position: center center !important;
-  display: flex;
-  align-items: center;
+.ta-brand img { width: 43px; height: 43px; object-fit: contain; }
+.ta-brand small { font-size: .73em; color: var(--accent); font-weight: 650; letter-spacing: -.03em; }
+.ta-nav { display: flex; align-items: center; gap: 3px; flex: 1; }
+.taiga-site .ta-nav a {
+  display: block; padding: .55rem .8rem; border-radius: 9px;
+  color: var(--muted); font-size: .94rem; font-weight: 590; white-space: nowrap;
 }
-
-.feature .container {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 2rem 4rem;
-  text-align: right !important;
-  color: #ffffff !important;
+.taiga-site .ta-nav a:hover, .taiga-site .ta-nav a[aria-current="page"] {
+  color: var(--accent-dark); background: var(--accent-soft);
 }
-
-.feature h1,
-.feature h2,
-.feature p {
-  color: #ffffff !important;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+.ta-header-tools { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.ta-language { position: relative; }
+.ta-language summary {
+  list-style: none; display: flex; align-items: center; gap: 5px;
+  border: 1px solid var(--line); padding: .48rem .7rem; border-radius: 10px;
+  color: var(--ink); font-weight: 650; cursor: pointer; background: white;
 }
-
-@media (max-width: 768px) {
-  .feature {
-    aspect-ratio: auto;
-    min-height: 300px;
-  }
-  .feature .container {
-    text-align: center;
-  }
+.ta-language summary::-webkit-details-marker { display: none; }
+.ta-language summary .ta-icon:last-child { width: 15px; height: 15px; }
+.ta-language-panel {
+  position: absolute; right: 0; top: calc(100% + 8px); min-width: 165px;
+  background: white; border: 1px solid var(--line); border-radius: 12px;
+  padding: 6px; box-shadow: var(--shadow);
 }
-
+.ta-language-panel a { display: flex; justify-content: space-between; gap: 12px; padding: .5rem .7rem; border-radius: 7px; color: var(--ink); }
+.ta-language-panel a:hover, .ta-language-panel a[aria-current] { background: var(--accent-soft); color: var(--accent-dark); }
+.ta-create, .ta-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--accent); border: 1px solid var(--accent); border-radius: 10px;
+  padding: .65rem 1rem; color: white !important; font-weight: 650; line-height: 1.3;
+}
+.ta-create:hover, .ta-primary:hover { background: var(--accent-dark); }
+.ta-main { width: min(1320px, 100%); margin: 0 auto; padding: clamp(18px, 3.5vw, 52px); flex: 1; }
+.ta-hero {
+  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  overflow: hidden; min-height: clamp(300px, 30vw, 440px);
+  background: #162535; border-radius: 22px; box-shadow: var(--shadow);
+}
+.ta-hero-copy {
+  padding: clamp(25px, 4vw, 65px); display: flex; flex-direction: column;
+  align-items: flex-start; justify-content: center;
+  background: linear-gradient(135deg, #162535, #21384a);
+}
+.ta-eyebrow { font-size: .72rem; font-weight: 760; letter-spacing: .16em; color: var(--accent-dark); display: inline-flex; align-items: center; gap: 8px; }
+.ta-hero .ta-eyebrow { color: #a7e4d7; }
+.ta-dot { width: 8px; height: 8px; border-radius: 50%; background: #55d0b4; }
+.ta-hero h1 { color: white; font-size: clamp(3rem, 6vw, 6rem); letter-spacing: -.065em; margin: .15em 0 .08em; }
+.ta-hero p { color: #d6e1eb; font-size: clamp(1rem, 1.5vw, 1.2rem); max-width: 35ch; margin-bottom: 1.5rem; }
+.ta-hero-art {
+  background: #263b4d url('./taiger-banner.jpg') 27% center / cover no-repeat;
+  min-height: 250px;
+}
+.ta-hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.ta-hero .ta-primary { background: #0c8b7d; border-color: #0c8b7d; }
+.taiga-site .ta-secondary {
+  display: inline-flex; align-items: center; padding: .65rem 1rem; border: 1px solid #637588;
+  border-radius: 10px; color: white; font-weight: 650; line-height: 1.3;
+}
+.ta-explore { margin-top: clamp(30px, 4vw, 60px); }
+.ta-section-heading h2 { margin: .25rem 0 1.1rem; }
+.ta-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.taiga-site .ta-card {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start;
+  min-height: 155px; padding: clamp(18px, 2.3vw, 30px);
+  border: 1px solid var(--line); border-radius: var(--radius); background: white;
+  color: var(--ink); box-shadow: 0 3px 12px rgba(27,46,67,.035);
+  transition: border-color .15s, transform .15s, box-shadow .15s;
+}
+.taiga-site .ta-card:hover { border-color: #81b9b1; transform: translateY(-2px); box-shadow: var(--shadow); }
+.ta-card-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: var(--accent-soft); color: var(--accent-dark); margin-bottom: 14px; }
+.ta-card strong { font-size: 1.22rem; letter-spacing: -.025em; }
+.ta-card-desc { color: var(--muted); font-size: .95rem; }
+.ta-card-arrow { position: absolute; right: 20px; top: 24px; color: var(--accent); }
+.ta-footer { margin-top: auto; background: #162535; color: #becbd6; }
+.ta-footer-inner { max-width: 1440px; margin: auto; padding: 22px clamp(16px, 4vw, 64px); display: flex; align-items: center; gap: 16px; font-size: .9rem; }
+.ta-footer strong { color: white; }
+.taiga-site .ta-footer a { color: #b6e8df; margin-left: auto; }
+.ta-section {
+  width: min(1050px, calc(100% - 32px)); margin: clamp(24px, 4vw, 60px) auto;
+  padding: clamp(22px, 4vw, 54px); border: 1px solid var(--line);
+  background: white; border-radius: var(--radius); box-shadow: var(--shadow); flex: 1;
+}
+.ta-section > p { color: var(--muted); }
+.ta-section .ta-publisher-launch { margin: 1.2rem 0; }
+.ta-publisher-launch, .docs-toggle, #docs-drawer-close {
+  display: inline-flex; align-items: center; gap: 6px; padding: .55rem .9rem;
+  color: var(--accent-dark); background: var(--accent-soft); border: 1px solid #b5dcd5;
+  border-radius: 9px; font-weight: 650; line-height: 1.4;
+}
+.ta-list { padding: 0; margin: 1rem 0; list-style: none; }
+.ta-list li { padding: .8rem 1rem; margin-bottom: .5rem; border: 1px solid var(--line); border-radius: 10px; background: #f9fbfc; }
+.ta-list small { color: var(--muted); margin-left: .5rem; }
+.ta-section input[type=search] { display: block; width: 100%; padding: .75rem 1rem; border: 1px solid #b9c9d6; border-radius: 10px; margin: .5rem 0 1rem; }
 .docs-wrapper {
-  display: flex;
-  align-items: flex-start;
-  position: relative;
+  width: min(1440px, 100%); margin: 0 auto; display: grid;
+  grid-template-columns: 280px minmax(0,1fr); align-items: start; flex: 1;
 }
 .docs-sidebar {
-  width: 270px;
-  min-width: 270px;
-  background: #f8fafc;
-  border-right: 1px solid #e2e8f0;
-  padding: 1.25rem;
-  position: sticky;
-  top: 0;
-  max-height: 100vh;
-  overflow-y: auto;
-  transition: transform 0.25s ease;
+  position: sticky; top: 0; max-height: 100vh; overflow-y: auto;
+  padding: 26px 18px; border-right: 1px solid var(--line); background: #eaf0f5;
 }
-.docs-sidebar-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1rem;
+.docs-sidebar-head { display: flex; align-items: center; justify-content: space-between; padding: 0 10px; margin-bottom: 14px; color: var(--muted); font-size: .8rem; letter-spacing: .07em; text-transform: uppercase; }
+.docs-nav-list, .docs-toc { list-style: none; padding: 0; margin: 0; }
+.docs-nav-list > li { margin: 3px 0; }
+.taiga-site .docs-nav-list > li > a { display: block; padding: .6rem .75rem; border-radius: 8px; color: var(--ink); font-weight: 570; }
+.taiga-site .docs-nav-list > li.active > a { background: var(--accent-soft); color: var(--accent-dark); font-weight: 700; }
+.docs-toc { border-left: 2px solid #b9cdd5; margin: .3rem 0 .6rem .85rem; padding-left: .65rem; }
+.docs-toc a { display: block; font-size: .88rem; padding: .25rem .4rem; }
+.docs-toc .toc-sub { padding-left: .7rem; }
+.docs-sidebar .ta-publisher-launch { margin: 1rem 0 0; }
+.docs-content { min-width: 0; padding: clamp(24px, 4vw, 64px); background: white; min-height: 65vh; }
+.docs-content .article { max-width: 850px; margin: 0 auto; overflow-wrap: anywhere; }
+.docs-content .article h2, .docs-content .article h3 { margin-top: 1.5em; }
+.docs-content .article a { text-decoration: underline; }
+.docs-pager { display: flex; justify-content: space-between; gap: 12px; max-width: 850px; margin: 1rem auto; }
+.pager-btn { display: inline-block; border: 1px solid var(--line); border-radius: 9px; padding: .45rem .8rem; }
+.docs-toggle, #docs-drawer-close { display: none; }
+#taiga-admin-modal { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif !important; }
+#taiga-admin-modal input, #taiga-admin-modal textarea, #taiga-admin-modal select { border: 1px solid #b9c9d6; border-radius: 8px; color: var(--ink); background: white; }
+#taiga-admin-modal .ta-tab { border: 1px solid var(--line); border-radius: 8px; background: white; padding: .4rem .7rem; }
+#taiga-admin-modal .ta-tab.active { background: var(--accent-soft); color: var(--accent-dark); }
+#taiga-admin-modal .ta-tab[hidden] { display: none !important; }
+.ta-languages { margin: 0 0 1rem; border: 1px solid var(--line); border-radius: 8px; padding: .6rem; }
+.ta-languages label { margin-right: .75rem; }
+@media (max-width: 1050px) {
+  .ta-header-inner { flex-wrap: wrap; gap: 0 16px; padding-top: 10px; }
+  .ta-nav { order: 3; flex-basis: 100%; padding: 8px 0; overflow-x: auto; }
+  .ta-header-tools { margin-left: auto; }
 }
-.docs-nav-list, .docs-toc {
-  list-style: none;
-  padding-left: 0;
-  margin: 0;
-}
-.docs-nav-list > li {
-  margin-bottom: 0.45rem;
-}
-.docs-nav-list > li.active > a {
-  font-weight: 700;
-  color: #05bf85;
-}
-.docs-toc {
-  padding-left: 0.85rem;
-  margin-top: 0.35rem;
-  border-left: 2px solid #cbd5e1;
-}
-.docs-toc li.toc-sub {
-  padding-left: 0.75rem;
-  font-size: 0.9em;
-}
-.docs-toggle, #docs-drawer-close {
-  display: none;
-  background: #0f172a;
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  padding: 0.4rem 0.75rem;
-  cursor: pointer;
-}
-.docs-pager {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.75rem 0;
-  margin: 1rem 0;
-  border-top: 1px solid #e2e8f0;
-  border-bottom: 1px solid #e2e8f0;
-}
-.pager-btn {
-  display: inline-block;
-  padding: 0.45rem 0.9rem;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  text-decoration: none;
-}
-
-@media (max-width: 900px) {
-  .docs-toggle {
-    display: inline-block;
-    position: fixed;
-    bottom: 1rem;
-    left: 1rem;
-    z-index: 1001;
-  }
-  #docs-drawer-close {
-    display: inline-block;
-  }
-  .docs-sidebar {
-    position: fixed;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    z-index: 1002;
-    transform: translateX(-100%);
-    box-shadow: 4px 0 20px rgba(0,0,0,0.15);
-  }
-  .docs-sidebar.open {
-    transform: translateX(0);
-  }
-}
-
-/* Taiga navigation, content and publisher */
-.lang-menu[hidden] { display: none !important; }
-.lang-menu:not([hidden]) { display: block; }
-.lang-dropdown:hover .lang-menu[hidden], .lang-dropdown:focus-within .lang-menu[hidden] { display: none; }
-.taiga-hero .container { box-sizing: border-box; }
-.taiga-home, .taiga-section { padding-top: 2rem; padding-bottom: 2rem; }
-.taiga-actions { display: flex; gap: .75rem; flex-wrap: wrap; }
-.taiga-button { display: inline-block; padding: .6rem 1rem; border-radius: 6px; background: #0366d6; color: white !important; text-decoration: none; }
-.taiga-green { background: #2ea44f; }
-.taiga-list li { margin-bottom: .6rem; }
-.taiga-section input[type=search] { width: 100%; padding: .65rem; }
-.docs-content { min-width: 0; flex: 1; }
-.docs-sidebar { box-sizing: border-box; }
-.ta-publisher-launch { display: block; margin: 1rem auto; border: 1px solid #cbd5e1; border-radius: 6px; padding: .35rem .7rem; background: transparent; color: inherit; cursor: pointer; }
-#taiga-admin-modal input, #taiga-admin-modal textarea, #taiga-admin-modal select { box-sizing: border-box; }
-@media (max-width: 650px) {
+@media (max-width: 600px) {
+  .ta-hero { grid-template-columns: 1fr; }
+  .ta-hero-art { min-height: 190px; background-position: 25% 35%; }
+  .ta-card-grid { grid-template-columns: 1fr; }
+  .taiga-site .ta-card { min-height: 110px; }
+  .docs-wrapper { display: block; }
+  .docs-toggle { display: inline-flex; position: fixed; bottom: 1rem; left: 1rem; z-index: 30; box-shadow: var(--shadow); }
+  .docs-sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: min(300px, 85vw); z-index: 31; transform: translateX(-105%); transition: transform .2s ease; }
+  .docs-sidebar.open { transform: translateX(0); }
+  #docs-drawer-close { display: inline-flex; }
   #taiga-admin-modal { padding: .5rem !important; }
   #taiga-admin-modal .ta-fields { grid-template-columns: 1fr !important; }
-  .feature .container { padding: 1rem; text-align: center !important; }
 }
-.ta-languages { margin: 0 0 1rem; border: 1px solid #cbd5e1; padding: .6rem; }
-.ta-languages label { margin-right: .75rem; }
-.ta-tab[hidden] { display: none !important; }
-.docs-sidebar .ta-publisher-launch { width: 100%; }
+@media (max-width: 420px) {
+  .ta-brand img { width: 34px; height: 34px; }
+  .ta-create { padding: .5rem; }
+  .ta-header-inner { padding-left: 12px; padding-right: 12px; }
+  .ta-nav a { padding: .5rem !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .taiga-site *, .taiga-site *::before, .taiga-site *::after { transition-duration: .01ms !important; }
+}
+
+.ta-chapter-index { margin-top: 2rem; }
+.ta-chapter-index h2 { font-size: 1.4rem; }
+.ta-chapter-index .ta-list a { display: flex; align-items: center; gap: .6rem; font-weight: 650; }
+.ta-chapter-index .ta-list a .ta-icon:last-child { margin-left: auto; }
+.ta-empty { border: 1px dashed #b9c9d6; border-radius: 12px; background: #f7fafb; padding: 1.25rem; margin-top: 1rem !important; color: var(--muted); }
+@media (min-width: 601px) and (max-width: 900px) {
+  .docs-wrapper { grid-template-columns: 215px minmax(0, 1fr); }
+  .docs-sidebar { padding: 20px 10px; }
+  .ta-hero-copy { padding: 24px; }
+  .ta-hero h1 { font-size: 3.2rem; }
+  .ta-hero-art { min-height: 230px; }
+  .ta-card-grid { gap: 10px; }
+  .taiga-site .ta-card { padding: 16px; }
+  .ta-card-arrow { right: 12px; top: 16px; }
+}
+@media (min-width: 601px) {
+  .docs-wrapper { min-height: calc(100vh - 145px); }
+  .docs-sidebar { min-height: calc(100vh - 145px); }
+  .docs-content { width: 100%; }
+}

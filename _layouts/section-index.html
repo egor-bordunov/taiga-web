@@ -2,10 +2,10 @@
 layout: default
 ---
 {% include site-header.html %}
-<main class="container taiga-section">
+<main class="ta-section">
   <h1>{{ page.title | escape }}</h1>
   {{ content }}
   {% assign chapters = site.pages | where: 'kind', 'chapter' | where: 'lang', page.lang | sort: 'order' %}
-  <ul class="taiga-list">{% for chapter in chapters %}<li><a href="{{ chapter.url | relative_url }}">{{ chapter.title | escape }}</a></li>{% endfor %}</ul>
+  <ul class="ta-list">{% for chapter in chapters %}<li><a href="{{ chapter.url | relative_url }}">{{ chapter.title | escape }}</a></li>{% endfor %}</ul>
 </main>
 {% include site-footer.html %}

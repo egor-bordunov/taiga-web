@@ -2,15 +2,41 @@
 layout: default
 ---
 {% include site-header.html %}
-<section class="feature taiga-hero" style="background-image:linear-gradient(90deg,rgba(0,0,0,.12),rgba(0,0,0,.32)),url('{{ '/assets/taiger-banner.jpg' | relative_url }}')">
-  <div class="container"><h1>Taiga</h1><p>{{ page.intro }}</p></div>
-</section>
-<div class="taiga-home container">
-  {{ content }}
-  <div class="taiga-actions">
-    <a class="taiga-button" href="https://github.com/{{ site.repository }}">GitHub Repository</a>
-    {% assign docs = site.pages | where: 'section', 'docs' | where: 'lang', page.lang | where: 'translation_key', 'download' | first %}
-    <a class="taiga-button taiga-green" href="{{ docs.url | relative_url }}">{% case page.lang %}{% when 'de' %}Download{% when 'en' %}Download{% else %}Скачать{% endcase %}</a>
-  </div>
-</div>
+{% assign lang = page.lang | default: 'de' %}
+{% assign labels = site.data.taiga[lang] %}
+{% assign prefix = '' %}{% unless lang == 'de' %}{% assign prefix = lang | append: '/' %}{% endunless %}
+<main class="ta-main">
+  <section class="ta-hero">
+    <div class="ta-hero-copy">
+      <span class="ta-eyebrow"><span class="ta-dot"></span> TAIGA HUB</span>
+      <h1>Taiga</h1>
+      <p>{{ page.intro | escape }}</p>
+      <div class="ta-hero-actions">
+        <a class="ta-primary" href="{{ '/' | append: prefix | append: 'dokumentation/' | relative_url }}">{% include icon.html name='book' %} {{ labels.docs }} {% include icon.html name='arrow' %}</a>
+        <a class="ta-secondary" href="https://github.com/{{ site.repository }}">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="ta-hero-art" role="img" aria-label="Taiga Banner"></div>
+  </section>
+  <section class="ta-explore">
+    <div class="ta-section-heading">
+      <span class="ta-eyebrow">{% case lang %}{% when 'de' %}ENTDECKEN{% when 'en' %}EXPLORE{% else %}ОБЗОР{% endcase %}</span>
+      <h2>{% case lang %}{% when 'de' %}Alles rund um Taiga{% when 'en' %}Explore Taiga{% else %}Всё о Taiga{% endcase %}</h2>
+    </div>
+    <div class="ta-card-grid">
+      {% assign keys = 'docs,updates,tutorials' | split: ',' %}
+      {% assign routes = 'dokumentation/,updates/,tutorials/' | split: ',' %}
+      {% assign icons = 'book,updates,tutorials' | split: ',' %}
+      {% for key in keys %}
+        {% assign icon_name = icons[forloop.index0] %}
+        <a class="ta-card" href="{{ '/' | append: prefix | append: routes[forloop.index0] | relative_url }}">
+          <span class="ta-card-icon">{% include icon.html name=icon_name %}</span>
+          <strong>{{ labels[key] }}</strong>
+          <span class="ta-card-desc">{% case key %}{% when 'docs' %}{% case lang %}{% when 'de' %}Kapitel und Referenz{% when 'en' %}Chapters and reference{% else %}Главы и справочник{% endcase %}{% when 'updates' %}{% case lang %}{% when 'de' %}Neuigkeiten und Änderungen{% when 'en' %}News and changes{% else %}Новости и изменения{% endcase %}{% else %}{% case lang %}{% when 'de' %}Anleitungen zum Nachmachen{% when 'en' %}Step-by-step guides{% else %}Пошаговые руководства{% endcase %}{% endcase %}</span>
+          <span class="ta-card-arrow">{% include icon.html name='arrow' %}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+</main>
 {% include site-footer.html %}

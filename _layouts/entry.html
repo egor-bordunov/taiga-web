@@ -2,7 +2,7 @@
 layout: default
 ---
 {% include site-header.html %}
-<main class="container taiga-section">
+<main class="ta-section">
   <article><h1>{{ page.title | escape }}</h1>{{ content }}</article>
   {% assign listing = site.pages | where: 'section', page.section | where: 'lang', page.lang | where: 'kind', 'index' | first %}
   <p><a href="{{ listing.url | relative_url }}">← {{ listing.title | escape }}</a></p>

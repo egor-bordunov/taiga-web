@@ -1,28 +1,8 @@
-{% assign lang = page.lang | default: 'de' %}
-{% assign labels = site.data.taiga[lang] %}
-{% assign prefix = '' %}{% unless lang == 'de' %}{% assign prefix = lang | append: '/' %}{% endunless %}
-{% assign sections = 'home,docs,updates,tutorials,search' | split: ',' %}
-{% assign paths = ',dokumentation/,updates/,tutorials/,search/' | split: ',' %}
-<nav class="nav nav--header" aria-label="Navigation">
-  <ul class="list list--nav">
-    {% for section in sections %}
-      {% assign path = paths[forloop.index0] %}
-      {% assign target = '/' | append: prefix | append: path %}
-      <li class="item item--nav{% if page.section == section %} item--current{% endif %}">
-        <a href="{{ target | relative_url }}">{{ labels[section] }}</a>
-      </li>
-    {% endfor %}
-    <li class="item item--nav lang-dropdown">
-      <button type="button" class="lang-btn" aria-expanded="false" aria-controls="language-menu">{{ labels.languages }} ▾</button>
-      <ul class="lang-menu" id="language-menu" hidden>
-        {% assign languages = 'de,en,ru' | split: ',' %}
-        {% assign names = 'Deutsch,English,Русский' | split: ',' %}
-        {% for code in languages %}
-          {% assign translated = site.pages | where: 'translation_key', page.translation_key | where: 'lang', code | first %}
-          {% assign fallback = '/' %}{% unless code == 'de' %}{% assign fallback = '/' | append: code | append: '/' %}{% endunless %}
-          <li><a hreflang="{{ code }}" lang="{{ code }}" href="{{ translated.url | default: fallback | relative_url }}">{{ names[forloop.index0] }}</a></li>
-        {% endfor %}
-      </ul>
-    </li>
-  </ul>
+<nav class="ta-nav" aria-label="Hauptnavigation">
+  {% assign sections = 'home,docs,updates,tutorials,search' | split: ',' %}
+  {% assign paths = ',dokumentation/,updates/,tutorials/,search/' | split: ',' %}
+  {% for section in sections %}
+    {% assign target = '/' | append: prefix | append: paths[forloop.index0] %}
+    <a href="{{ target | relative_url }}"{% if page.section == section %} aria-current="page"{% endif %}>{{ labels[section] }}</a>
+  {% endfor %}
 </nav>

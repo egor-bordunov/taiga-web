@@ -2,12 +2,12 @@
 layout: default
 ---
 {% include site-header.html %}
-<main class="container taiga-section">
+<main class="ta-section">
   <h1>{{ page.title | escape }}</h1>
   <label for="taiga-query">{{ page.title | escape }}</label>
   <input id="taiga-query" type="search" autocomplete="off" placeholder="…">
   <p id="taiga-search-status" role="status" data-lang="{{ page.lang }}"></p>
-  <ul id="taiga-results" class="taiga-list"></ul>
+  <ul id="taiga-results" class="ta-list"></ul>
 </main>
 <script src="{{ '/assets/search.js' | relative_url }}" defer></script>
 {% include site-footer.html %}

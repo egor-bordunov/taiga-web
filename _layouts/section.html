@@ -2,15 +2,17 @@
 layout: default
 ---
 {% include site-header.html %}
-<main class="container taiga-section">
-  <h1>{{ page.title }}</h1>
+<main class="ta-section">
+  {% assign labels = site.data.taiga[page.lang] %}
+  <span class="ta-eyebrow">TAIGA HUB</span>
+  <h1>{{ page.title | escape }}</h1>
   {{ content }}
-  <button type="button" class="ta-publisher-launch" data-create="{{ page.section | escape }}">+ {% if page.section == 'updates' %}Update{% else %}Tutorial{% endif %}</button>
+  <button type="button" class="ta-publisher-launch" data-create="{{ page.section | escape }}">+ {% if page.section == 'updates' %}{{ labels.create_update }}{% else %}{{ labels.create_tutorial }}{% endif %}</button>
   {% assign entries = site.pages | where: 'section', page.section | where: 'lang', page.lang | where: 'kind', 'entry' | sort: 'date_label' | reverse %}
   {% if entries.size > 0 %}
-    <ul class="taiga-list">{% for entry in entries %}<li><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a>{% if entry.date_label %} <small>{{ entry.date_label }}</small>{% endif %}</li>{% endfor %}</ul>
+    <ul class="ta-list">{% for entry in entries %}<li><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a>{% if entry.date_label %} <small>{{ entry.date_label }}</small>{% endif %}</li>{% endfor %}</ul>
   {% else %}
-    <p>{% case page.lang %}{% when 'de' %}Hier sind noch keine Beiträge veröffentlicht.{% when 'en' %}No entries have been published yet.{% else %}Публикаций пока нет.{% endcase %}</p>
+    <p class="ta-empty">{% case page.lang %}{% when 'de' %}Hier sind noch keine Beiträge veröffentlicht.{% when 'en' %}No entries have been published yet.{% else %}Публикаций пока нет.{% endcase %}</p>
   {% endif %}
 </main>
 {% include site-footer.html %}
