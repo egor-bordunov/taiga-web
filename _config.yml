@@ -26,12 +26,6 @@ navigation_header:
     url: /tutorials/
   - title: Search
     url: /search/
-  - title: DE
-    url: /
-  - title: EN
-    url: /en/
-  - title: RU
-    url: /ru/
 
 navigation_footer:
   - title: Home
