@@ -1,0 +1,14 @@
+title: alembic-page
+description: Startseite mit Alembic
+lang: de-DE
+
+url: "https://DEIN-USER.github.io"
+baseurl: "/alembic-page"
+
+remote_theme: daviddarnes/alembic@main
+
+plugins:
+  - jekyll-remote-theme
+  - jekyll-seo-tag
+  - jekyll-feed
+  - jekyll-sitemap
