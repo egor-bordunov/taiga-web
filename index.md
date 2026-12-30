@@ -3,7 +3,7 @@ layout: page
 feature_text: |
   # Taiga
   Kurze Beschreibung deiner Sprache / deines Projekts
-feature_image: "/taiga-web/assets/taiger-banner.jpg"
+feature_image: "/assets/taiger-banner.jpg"
 ---
 
 ## About Taiga

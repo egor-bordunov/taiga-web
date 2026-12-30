@@ -2,3 +2,18 @@
 ---
 
 @import "alembic";
+
+.feature {
+  min-height: 640px;
+  max-width: 1493px;
+  margin-left: auto;
+  margin-right: auto;
+  background-size: cover;
+  background-position: center;
+}
+
+@media (max-width: 768px) {
+  .feature {
+    min-height: 280px;
+  }
+}
