@@ -1,9 +1,11 @@
-title: alembic-page
-description: Startseite mit Alembic
+title: Taiga
+description: Dokumentation, Updates und Tutorials zu Taiga
 lang: de-DE
 
 url: "https://egor-bordunov.github.io"
 baseurl: "/taiga-web"
+
+logo: "/assets/logo.svg"
 
 remote_theme: daviddarnes/alembic@main
 
@@ -12,3 +14,31 @@ plugins:
   - jekyll-seo-tag
   - jekyll-feed
   - jekyll-sitemap
+
+navigation_header:
+  - title: Home
+    url: /
+  - title: Dokumentation
+    url: /dokumentation/
+  - title: Updates
+    url: /updates/
+  - title: Tutorials
+    url: /tutorials/
+  - title: Search
+    url: /search/
+  - title: DE
+    url: /
+  - title: EN
+    url: /en/
+  - title: RU
+    url: /ru/
+
+navigation_footer:
+  - title: Home
+    url: /
+  - title: Dokumentation
+    url: /dokumentation/
+  - title: Updates
+    url: /updates/
+  - title: Tutorials
+    url: /tutorials/
