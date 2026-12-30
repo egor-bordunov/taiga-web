@@ -1,3 +1,16 @@
+<div role="dialog" aria-modal="true" aria-labelledby="ta-auth-title" id="ta-auth-modal" class="ta-auth-overlay" hidden>
+  <div class="ta-auth-panel">
+    <div class="ta-auth-heading">
+      <h2 id="ta-auth-title" data-i18n="authTitle">Admin-Anmeldung</h2>
+      <button type="button" id="ta-auth-close" aria-label="Schließen">✕</button>
+    </div>
+    <p data-i18n="authHelp">Melde dich mit einem GitHub-Token deines Kontos an. Der Token bleibt nur für diese geöffnete Seite im Arbeitsspeicher.</p>
+    <label for="ta-token" data-i18n="token">GitHub-Token</label>
+    <input id="ta-token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
+    <p id="ta-auth-status" role="status" aria-live="polite"></p>
+    <button type="button" class="ta-create" id="ta-login" data-i18n="login">Anmelden</button>
+  </div>
+</div>
 <div role="dialog" aria-modal="true" aria-label="Taiga Publisher" data-repository="{{ site.repository | escape }}" id="taiga-admin-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:9999; overflow-y:auto; padding:2rem;">
   <div style="max-width:860px; margin:0 auto; background:#fff; border-radius:12px; padding:1.5rem; font-family:system-ui,sans-serif; color:#111;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
@@ -22,11 +35,6 @@
         <label><strong data-i18n="order">Kapitel-Nr. (nur Doku)</strong></label><br>
         <input id="ta-order" type="number" value="10" style="width:100%; padding:0.45rem;">
       </div>
-    </div>
-
-    <div style="margin-bottom:1rem;">
-      <label><strong data-i18n="token">GitHub Token (nur für diese Sitzung)</strong></label><br>
-      <input id="ta-token" type="password" placeholder="github_pat_..." style="width:100%; padding:0.45rem;">
     </div>
 
     <fieldset class="ta-languages"><legend data-i18n="languages">Sprachen für diesen Beitrag</legend>
@@ -54,7 +62,7 @@
     </div>
 
     <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1rem;">
-      <span id="ta-status" style="font-size:0.9rem; color:#475569;"></span>
+      <span role="status" aria-live="polite" id="ta-status" style="font-size:0.9rem; color:#475569;"></span>
       <button type="button" id="ta-publish" style="background:#05bf85; color:#fff; border:none; border-radius:8px; padding:0.6rem 1.2rem; font-weight:600; cursor:pointer;">
         <span data-i18n="publish">Veröffentlichen</span>
       </button>

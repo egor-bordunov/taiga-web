@@ -222,3 +222,35 @@ body.taiga-site {
   .docs-sidebar { min-height: calc(100vh - 145px); }
   .docs-content { width: 100%; }
 }
+/* Show the complete artwork at every viewport size. */
+.ta-hero-art {
+  position: relative; overflow: hidden; min-width: 0;
+  background: #23384a; display: grid; place-items: center;
+}
+.ta-hero-art::before {
+  content: ""; position: absolute; inset: -20px;
+  background: url('./taiger-banner.jpg') center / cover no-repeat;
+  filter: blur(20px) brightness(.65);
+}
+.ta-hero-art img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain; object-position: center; display: block;
+}
+.ta-auth-overlay[hidden], .ta-logout[hidden] { display: none !important; }
+.ta-auth-overlay {
+  position: fixed; inset: 0; z-index: 10000; background: rgba(15, 25, 38, .68);
+  display: grid; place-items: center; padding: 16px;
+}
+.ta-auth-panel {
+  width: min(440px, 100%); background: white; border-radius: 18px;
+  padding: clamp(20px, 4vw, 32px); box-shadow: var(--shadow);
+}
+.ta-auth-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.ta-auth-heading h2 { font-size: 1.6rem; }
+.ta-auth-heading button { background: transparent; border: 0; color: var(--muted); font-size: 1.2rem; }
+.ta-auth-panel p { color: var(--muted); font-size: .94rem; }
+.ta-auth-panel label { display: block; font-weight: 650; }
+.ta-auth-panel input { width: 100%; padding: .65rem .8rem; border: 1px solid #b9c9d6; border-radius: 9px; margin: .35rem 0; }
+#ta-auth-status { min-height: 1.4em; }
+.ta-logout { border: 1px solid var(--line); background: white; color: var(--muted); border-radius: 9px; padding: .5rem .7rem; }
+body:not(.ta-admin-unlocked) [data-create] { display: none !important; }

@@ -24,7 +24,8 @@
           {% endfor %}
         </div>
       </details>
-      <button type="button" class="ta-create" id="ta-open">{% include icon.html name='plus' %}<span>{{ labels.create }}</span></button>
+      <button type="button" class="ta-create" id="ta-open" data-create-label="{{ labels.create | escape }}">{% include icon.html name='plus' %}<span>Admin</span></button>
+      <button type="button" class="ta-logout" id="ta-logout" hidden>{% case lang %}{% when 'de' %}Abmelden{% when 'en' %}Sign out{% else %}Выйти{% endcase %}</button>
     </div>
   </div>
 </header>
