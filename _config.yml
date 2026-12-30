@@ -2,8 +2,8 @@ title: alembic-page
 description: Startseite mit Alembic
 lang: de-DE
 
-url: "https://DEIN-USER.github.io"
-baseurl: "/alembic-page"
+url: "https://egor-bordunov.github.io"
+baseurl: "/taiga-web"
 
 remote_theme: daviddarnes/alembic@main
 
