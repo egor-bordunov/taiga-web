@@ -4,16 +4,37 @@
 @import "alembic";
 
 .feature {
-  min-height: 640px;
-  max-width: 1493px;
-  margin-left: auto;
-  margin-right: auto;
-  background-size: cover;
-  background-position: center;
+  width: 100%;
+  aspect-ratio: 1493 / 640;
+  max-height: 640px;
+  background-size: cover !important;
+  background-position: center center !important;
+  display: flex;
+  align-items: center;
+}
+
+.feature .container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: right;
+  color: #ffffff !important;
+}
+
+.feature h1,
+.feature h2,
+.feature p {
+  color: #ffffff !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
 }
 
 @media (max-width: 768px) {
   .feature {
-    min-height: 280px;
+    aspect-ratio: auto;
+    min-height: 300px;
+  }
+  .feature .container {
+    text-align: center;
   }
 }
